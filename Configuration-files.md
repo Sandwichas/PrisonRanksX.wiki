@@ -11,6 +11,8 @@ PlaceholderAPI - change placeholders fallbacks i.e when you are the latest rank 
 MoneyFormatter - formated balance shortcuts Million: M Billion: B
 Last but not least:
 default rank, first rebirth, last prestige, etc....
+***
+
 # commands.yml
 Enable, Disable, Edit the plugin commands like you want. by disabling them they will never get registered in the server. and for the editable things are: aliases, command usage, permissions, permission messages...
 # messages.yml
