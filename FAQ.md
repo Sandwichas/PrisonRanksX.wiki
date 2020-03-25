@@ -9,12 +9,12 @@ or just give them this permission: "prisonranksx.rankup.<nextrank>".
 
 
 #### The placeholders do not work.  
-You must install PlaceholderAPI plugin in your server or MVdWPlaceholderAPI if you are using one of MVdW plugins.  
+You must install [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) plugin in your server or [MVdWPlaceholderAPI](https://www.spigotmc.org/resources/mvdwplaceholderapi.11182/) if you are using one of MVdW plugins.  
 #### How do I setup luckperms to work with PrisonRanksX?
-Since many people are having issues understanding how to make prisonranksx to work with luckperms I decided to write this.
-There are 2 ways to do that.
-Method 1:
-It's pretty simple. all you have to do is change this:
+Since many people are having issues understanding how to make prisonranksx to work with luckperms I decided to write this.  
+There are 2 ways to do that.  
+Method 1:  
+It's pretty simple. all you have to do is change this:  
 ```yaml
   # Want vault plugin to handle the ranks instead of prisonranksx? then use this.
   rankup-vault-groups: false
@@ -29,8 +29,8 @@ to:
   rankup-vault-groups-plugin: "LuckPerms"
 ```
 * change rankup-vault-groups to true
-* change rankup-vault-groups-plugin to LuckPerms or Vault
-Method 2:
+* change rankup-vault-groups-plugin to LuckPerms or Vault  
+Method 2:  
 The idea of this method is setting the player luckperms group when he rankup  
 by adding a command to executecmds list  
 so to do it:  
@@ -46,5 +46,5 @@ Ranks:
      - "lp user %player% parent set C"
 ```
 
-Link to my plugin: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
+Link to PrisonRanksX: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
 
