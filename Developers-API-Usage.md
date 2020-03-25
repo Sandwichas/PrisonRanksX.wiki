@@ -27,7 +27,7 @@ public class Plugin extends JavaPlugin implements Listener {
 // Cancellable
 @EventHandler
 public void onRankUpdate(XRankUpdateEvent e) {
-  RankUpdateCause ruc = e.getRankUpdateCause();
+  RankUpdateCause ruc = e.getCause();
   e.getPlayer().sendMessage("Your rank changed because of " + ruc.toString());
 }
 
