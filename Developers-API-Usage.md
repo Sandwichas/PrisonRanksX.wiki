@@ -21,3 +21,29 @@ public class Plugin extends JavaPlugin implements Listener {
   
 }
 ```
+### Events:  
+```java
+
+// Cancellable
+@EventHandler
+public void onRankUpdate(XRankUpdateEvent e) {
+  RankUpdateCause ruc = e.getRankUpdateCause();
+  e.getPlayer().sendMessage("Your rank changed because of " + ruc.toString());
+}
+
+// Cancellable
+@EventHandler
+public void onAutoRankup(XAutoRankupEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onRankupMax(XRankupMaxEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onPrestige(XPrestigeEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onRebirth(XRebirthEvent e) {}
+```
