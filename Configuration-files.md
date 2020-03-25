@@ -1,16 +1,16 @@
 There are 9 different configuration files in PrisonRanksX each has a specific job and 3 of them you shouldn't touch.
 # config.yml
-1. > Controls essential stuff for the plugin, while everything is already documented in the config. but here is a quick explanation:
-1. > Ranklist-format - whether you want it to be a GUI or text, how it looks in the game, multi-paged or not?
-1. > Prestigelist-format - the same as above.
-1. > Rebirthlist-format - the same as Ranklist-format.
-1. > Holograms - which requires HolographicDisplays to be installed in your server.
-1. > MySQL - save players data in your MySQL Database.
-1. > Rank, Prestige, And Rebirth Options - actions you want to happen upon ranking up or prestiging.. such as resetrank, execute commands.
-1. > PlaceholderAPI - change placeholders fallbacks i.e when you are the latest rank and you want to change the output to "Last Rank!". You must have either PlaceholderAPI or MVdWPlaceholderAPI installed in your server for this to work.
-1. > MoneyFormatter - formated balance shortcuts Million: M Billion: B
-1. > Last but not least:
-1. > default rank, first rebirth, last prestige, etc...
+* > Controls essential stuff for the plugin, while everything is already documented in the config. but here is a quick explanation:
+* > Ranklist-format - whether you want it to be a GUI or text, how it looks in the game, multi-paged or not?
+* > Prestigelist-format - the same as above.
+* > Rebirthlist-format - the same as Ranklist-format.
+* > Holograms - which requires HolographicDisplays to be installed in your server.
+* > MySQL - save players data in your MySQL Database.
+* > Rank, Prestige, And Rebirth Options - actions you want to happen upon ranking up or prestiging.. such as resetrank, execute commands.
+* > PlaceholderAPI - change placeholders fallbacks i.e when you are the latest rank and you want to change the output to "Last Rank!". You must have either PlaceholderAPI or MVdWPlaceholderAPI installed in your server for this to work.
+* > MoneyFormatter - formated balance shortcuts Million: M Billion: B
+* > Last but not least:
+* > default rank, first rebirth, last prestige, etc...
 # commands.yml
 > Enable, Disable, Edit the plugin commands like you want. by disabling them they will never get registered in the server. and for the editable things are: aliases, command usage, permissions, permission messages...
 # messages.yml
@@ -24,18 +24,20 @@ There are 9 different configuration files in PrisonRanksX each has a specific jo
 #### cost
 > (Required) how much money it takes to get to the next rank/prestige/rebirth...
 #### executecmds
-> (Optional) what commands you want to be executed when you rankup to that rank? it accepts 3 prefixes
-> [console] <command> = execute the command as a console.
-> [op] <command> = execute the command but with temp operator permissions that only has access to the specific command.
-> [player] <command> = execute the command like a normal player with his permissions and nothing different.
-> <command> = if there is no prefix the command will be executed as a console.
-> accepted-placeholders: %player%, %rankup% for rankup executecmds, %prestige% for prestige executecmds, %rebirth% ....
+* > (Optional) what commands you want to be executed when you rankup to that rank? it accepts 3 prefixes
+* > [console] <command> = execute the command as a console.
+* > [op] <command> = execute the command but with temp operator permissions that only has access to the specific command.
+* > [player] <command> = execute the command like a normal player with his permissions and nothing different.
+* > <command> = if there is no prefix the command will be executed as a console.
+* > accepted-placeholders: %player%, %rankup% for rankup executecmds, %prestige% for prestige executecmds, %rebirth% ....
 #### broadcast
-> (Optional) sends a message to everyone in the server unless allworlds-broadcast option is false.
-> Basically to use it just put a list of message lines, the same you did for executecmds i.e \/
-``broadcast:
+* > (Optional) sends a message to everyone in the server unless allworlds-broadcast option is false.
+* > Basically to use it just put a list of message lines, the same you did for executecmds i.e \/
+```yaml
+broadcast:
 - "This is a broadcast message"
-- "This is another broadcast message"``
+- "This is another broadcast message"
+```
 > accepted-placeholders are the same placeholders you can use for executecmds
 #### msg
 (Optional) sends a message to yourself uses list format like the broadcast and executecmds
