@@ -10,8 +10,8 @@
 /rebirths - prisonranksx.rebirths - sends a list of the available rebirths  
 ### Admin Commands  
 #### Command _Usage - Description  
-\<> = required, [] = can be ignored (optional)
-All admin commands needs one permission: prisonranksx.admin
+\<> = required, [] = can be ignored (optional)  
+All admin commands needs one permission: prisonranksx.admin  
 /prx help \<1,2,3,member> - 1: rank management page 2: prestige 3: rebirth 4: non management commands such as /rankup  
 /prx reload - loads any data you changed in one of the configuration files while the server is up.  
 /prx save - save the rank, the prestige, etc.. you created ingame to the configuration file. mustn't use reload before    
