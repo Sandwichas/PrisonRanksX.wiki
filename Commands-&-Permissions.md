@@ -12,21 +12,22 @@
 #### Command _Usage - Description  
 \<> = required, [] = can be ignored (optional)
 All admin commands needs one permission: prisonranksx.admin
-/prx help <1,2,3,member> - 1: rank management page 2: prestige 3: rebirth 4: non management commands such as /rankup  
+/prx help \<1,2,3,member> - 1: rank management page 2: prestige 3: rebirth 4: non management commands such as /rankup  
 /prx reload - loads any data you changed in one of the configuration files while the server is up.  
 /prx save - save the rank, the prestige, etc.. you created ingame to the configuration file. mustn't use reload before    
-/prx createrank <name> <cost> [displayname] (-path:)[pathname] - creates a new rank with default settings  
-  * <name> is the rank name
-  * <cost> rank price, can be a formatted balance i.e (100K, 550M)
+/prx createrank \<name> <cost> [displayname] (-path:)[pathname] - creates a new rank with default settings  
+  * \<name> is the rank name
+  * \<cost> rank price, can be a formatted balance i.e (100K, 550M)
   * [displayname] rank display/prefix, can be ignored and the prefix will be "[<RankName>]"
   * [pathname] in order to use this you must put _-path:_ before so for example: "-path:MyCustomPath"  
-/prx setrankcost <name> <cost> - set a new price for the desired rank.  
-/prx setrankdisplay <name> <displayname> - set a new displayname/prefix for the rank you want.  
-/prx setrankpath <name> <path> - moves a rank to another path.  
-/prx delrank <name> [path] - deletes the rank for ever.  
-/prx setdefaultrank <name> - set the default rank that players will get when they join the server.  
-/prx setlastrank <name> - set the last rank players can get to.  
-/prx setrank <player> <rank> [path] - set the player to a specific rank, and a specific path if you wrote a pathname.  
-/prx resetrank <player> [path] - resets the player rank.  
-/forcerankup <player> - force a rank promotion to a player without losing money. <player> can be * which means all players.  
+
+/prx setrankcost \<name> <cost> - set a new price for the desired rank.  
+/prx setrankdisplay \<name> <displayname> - set a new displayname/prefix for the rank you want.  
+/prx setrankpath \<name> <path> - moves a rank to another path.  
+/prx delrank \<name> [path] - deletes the rank for ever.  
+/prx setdefaultrank \<name> - set the default rank that players will get when they join the server.  
+/prx setlastrank \<name> - set the last rank players can get to.  
+/prx setrank \<player> <rank> [path] - set the player to a specific rank, and a specific path if you wrote a pathname.  
+/prx resetrank \<player> [path] - resets the player rank.  
+/forcerankup \<player> - force a rank promotion to a player without losing money. <player> can be * which means all players.  
 prestige and rebirth commands are self explanatory.  
