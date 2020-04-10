@@ -2,51 +2,51 @@ There are 9 different configuration files in PrisonRanksX each has a specific jo
 # config.yml
 Controls essential stuff for the plugin, while everything is already documented in the config. but here is a quick explanation:  
 
-```
+```yaml
 worlds:
 - disabled_world
 - another_world
 ```  
 disable worlds from messing with prisonranksx chat-formatting, commands, ranks, prestiges, and rebirths.  
-```
+```yaml
 Options:
   rank-enabled: true
   prestige-enabled: true
   rebirth-enabled: true
 ```  
 if you don't want one of these to be used in your server just disable em.  
-```
+```yaml
   force-display-order: '{rebirth}{prestige}{rank}'
 ```  
 the order of force display setting format.  
-```
+```yaml
   force-rank-display: true
   force-prestige-display: true
   force-rebirth-display: true
 ```  
 show the rank or prestige or rebirth display name/prefix before the player name according to `force-display-order` without using a placeholder. <!> doesn't work for DeluxeChat (must use _PlaceholderAPI_ placeholders instead).  
-```
+```yaml
   no-prestige-display: ""
   no-rebirth-display: ""
 ```  
 how do you want the prestige and rebirth displayed when you don't have any one of them in chat? (this is for both chat placeholders& force display).  
-```
+```yaml
   allworlds-broadcast: false
 ```  
 if true bypasses disabled worlds and broadcast the `msg: []` section in ranks & prestiges & rebirths in every world on the server.  
-```
+```yaml
   send-rankupmsg: true
   send-prestigemsg: true
   send-rebirthmsg: true
 ```
 if you want the message in messages.yml to be sent to the player who got promoted by rankingup etc... then set it to true.  
-```
+```yaml
   GUI-RANKLIST: false
   GUI-PRESTIGELIST: false
   GUI-REBIRTHLIST: false
 ```  
 If you want to list the ranks or prestiges or rebirths in a GUI instead of the chat. then set to true. this can be configured in `Ranklist-gui` or `Prestigelist-gui` or `Rebirthlist-gui` sections in config.yml.  
-```
+```yaml
   prestigesound-name: "LEVEL_UP"
   prestigesound-volume: 1.0
   prestigesound-pitch: 1.0
@@ -58,22 +58,22 @@ If you want to list the ranks or prestiges or rebirths in a GUI instead of the c
   rebirthsound-pitch: 1.0
 ```  
 Sounds that will be played upon a rankup or prestige etc..., can be disabled if you set to empty like this for example: `prestigesound-name: ""`.  
-```
+```yaml
  per-rank-permission: false
 ```  
-If you want for every rank to have a specific permission to rankup to. permission: prisonranksx.rankup.<rankup>  
-```
+If you want for every rank to have a specific permission to rankup to. permission: prisonranksx.rankup.\<rankup>  
+```yaml
   rankupmax-broadcastlastrankonly: true
   rankupmax-msglastrankonly: true
   rankupmax-rankupmsglastrankonly: true
 ```  
 If you don't want your server chat to be spammed with rankup messages and broadcast messages. then set it to true.  
-```
+```yaml
   rankup-vault-groups: false
   rankup-vault-groups-plugin: Vault
 ```  
 If you want a permission plugin to change the player group upon rankup to the rank he ranked up to. set it to true, rankup-vault-groups-plugin accepts: `Vault,GroupManager,PermissionsEX,LuckPerms` vault is for every permission plugin. using it will be the best option.  
-```
+```yaml
   autorankup-delay: 1
   autoprestige-delay: 20
 ```
@@ -110,7 +110,7 @@ accepted-placeholders are the same placeholders you can use for executecmds
 (Optional) sends a message to yourself uses list format like the broadcast and executecmds  
 #### actionbar
 (Optional) sends an actionbar message which shows above the player's Hotbar, by default it's animated of it contains more than one line. and you can control the animation speed by changing the interval which works on ticks. and that is how it looks in the config.  
-```
+```yaml
       actionbar:
         interval: 10
         text:
@@ -123,14 +123,14 @@ accepted-placeholders are the same placeholders that you can use for broadcast a
 #### actions
 (Optional) there are actions that I didn't implement in the plugin? you can use this by installing ActionUtil plugin in your server. which allows you to do various actions upon rankup, prestige, rebirth
 here is how it looks in config:  
-```
+```yaml
       actions:
-      - "[MESSAGE] Hi, im being executed from actionutil plugin."
+      - "[MESSAGE] Hi, i am being executed from actionutil plugin."
 ```
 #### randomcmds
 (Optional) Don't like how executecmds always dispatch the same commands over and over again? then use this which has chances for commands so player can be lucky and earn great stuff.
 here is an example of how it looks in config:  
-```
+```yaml
       randomcmds:
         '1':
           chance: 70
@@ -144,7 +144,7 @@ here is an example of how it looks in config:
 #### addpermission
 (Optional) You don't want to add permissions by using executecmds? are they laggy? is a pain to you? then use this which supports permission to be added in a specific world or global. it uses Vault to add the permission which %90 of permission plugins use. so don't be afraid of using this. Yes it supports (LuckPerms, PEX, GM, UltraPermissions) and a lot of other plugins.  
 so basically to add a permission in all worlds or the default world (according to your plugin):  
-```
+```yaml
       addpermission:
       - "essentials.warps.B"
 ```
@@ -157,7 +157,7 @@ or for a specific world [<worldname>] <permission>:
 (Optional) Pretty much the same as addpermission but instead of adding it deletes the permissions.  
 #### firework-builder
 (Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the power. and to enable this you must put _send-firework: true_ and here is an example of how it looks in the config:  
-```
+```yaml
     send-firework: true
     firework-builder:
       flicker: true
@@ -169,7 +169,7 @@ or for a specific world [<worldname>] <permission>:
       fade:
       - WHITE
       power: 2
-```
+```  
 available colors:  
 ##### Vanilla Colors
 name: AQUA aliases: <none>  
