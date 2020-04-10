@@ -2,51 +2,51 @@ There are 9 different configuration files in PrisonRanksX each has a specific jo
 # config.yml
 Controls essential stuff for the plugin, while everything is already documented in the config. but here is a quick explanation:  
 
-`
+```
 worlds:
 - disabled_world
 - another_world
-`  
+```  
 disable worlds from messing with prisonranksx chat-formatting, commands, ranks, prestiges, and rebirths.  
-`
+```
 Options:
   rank-enabled: true
   prestige-enabled: true
   rebirth-enabled: true
-`  
+```  
 if you don't want one of these to be used in your server just disable em.  
-`
+```
   force-display-order: '{rebirth}{prestige}{rank}'
-`  
+```  
 the order of force display setting format.  
-`
+```
   force-rank-display: true
   force-prestige-display: true
   force-rebirth-display: true
-`  
+```  
 show the rank or prestige or rebirth display name/prefix before the player name according to `force-display-order` without using a placeholder. <!> doesn't work for DeluxeChat (must use _PlaceholderAPI_ placeholders instead).  
-`
+```
   no-prestige-display: ""
   no-rebirth-display: ""
-`  
+```  
 how do you want the prestige and rebirth displayed when you don't have any one of them in chat? (this is for both chat placeholders& force display).  
-`
+```
   allworlds-broadcast: false
-`  
+```  
 if true bypasses disabled worlds and broadcast the `msg: []` section in ranks & prestiges & rebirths in every world on the server.  
-`
+```
   send-rankupmsg: true
   send-prestigemsg: true
   send-rebirthmsg: true
-`
+```
 if you want the message in messages.yml to be sent to the player who got promoted by rankingup etc... then set it to true.  
-`
+```
   GUI-RANKLIST: false
   GUI-PRESTIGELIST: false
   GUI-REBIRTHLIST: false
-`  
+```  
 If you want to list the ranks or prestiges or rebirths in a GUI instead of the chat. then set to true. this can be configured in `Ranklist-gui` or `Prestigelist-gui` or `Rebirthlist-gui` sections in config.yml.  
-`
+```
   prestigesound-name: "LEVEL_UP"
   prestigesound-volume: 1.0
   prestigesound-pitch: 1.0
@@ -56,27 +56,27 @@ If you want to list the ranks or prestiges or rebirths in a GUI instead of the c
   rebirthsound-name: "GHAST_SCREAM"
   rebirthsound-volume: 1.0
   rebirthsound-pitch: 1.0
-`  
+```  
 Sounds that will be played upon a rankup or prestige etc..., can be disabled if you set to empty like this for example: `prestigesound-name: ""`.  
-`
+```
  per-rank-permission: false
-`  
+```  
 If you want for every rank to have a specific permission to rankup to. permission: prisonranksx.rankup.<rankup>  
-`
+```
   rankupmax-broadcastlastrankonly: true
   rankupmax-msglastrankonly: true
   rankupmax-rankupmsglastrankonly: true
-`  
+```  
 If you don't want your server chat to be spammed with rankup messages and broadcast messages. then set it to true.  
-`
+```
   rankup-vault-groups: false
   rankup-vault-groups-plugin: Vault
-`  
+```  
 If you want a permission plugin to change the player group upon rankup to the rank he ranked up to. set it to true, rankup-vault-groups-plugin accepts: `Vault,GroupManager,PermissionsEX,LuckPerms` vault is for every permission plugin. using it will be the best option.  
-`
+```
   autorankup-delay: 1
   autoprestige-delay: 20
-`
+```
 The time between rankups, prestiges when you enable the autorankup, autoprestige using the commands `/autorankup, /autoprestige`. this runs asynchronously which means that it will never lag your server if you lower it to 1 or 0.  
 # commands.yml
 Enable, Disable, Edit the plugin commands like you want. by disabling them they will never get registered in the server. and for the editable things are: aliases, command usage, permissions, permission messages...
