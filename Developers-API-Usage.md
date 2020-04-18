@@ -47,3 +47,9 @@ public void onPrestige(XPrestigeEvent e) {}
 @EventHandler
 public void onRebirth(XRebirthEvent e) {}
 ```
+### Other stuff:
+```java
+PRXAPI api = new PRXAPI();
+// to edit ranks/prestiges/rebirths in game
+api.getPluginMainClass().manager;
+```
