@@ -41,11 +41,11 @@ public void onRankupMax(XRankupMaxEvent e) {}
 
 // Cancellable
 @EventHandler
-public void onPrestige(XPrestigeEvent e) {}
+public void onPrestige(XPrestigeUpdateEvent e) {}
 
 // Cancellable
 @EventHandler
-public void onRebirth(XRebirthEvent e) {}
+public void onRebirth(XRebirthUpdateEvent e) {}
 ```
 ### Other stuff:
 ```java
