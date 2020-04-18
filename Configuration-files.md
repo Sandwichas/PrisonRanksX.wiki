@@ -77,7 +77,59 @@ If you want a permission plugin to change the player group upon rankup to the ra
   autorankup-delay: 1
   autoprestige-delay: 20
 ```
-The time between rankups, prestiges when you enable the autorankup, autoprestige using the commands `/autorankup, /autoprestige`. this runs asynchronously which means that it will never lag your server if you lower it to 1 or 0.  
+The time between rankups, prestiges when you enable the autorankup, autoprestige using the commands `/autorankup, /autoprestige`.  
+```yaml
+  actionbar-progress: true
+  actionbar-progress-only-pickaxe: true
+  actionbar-progress-format: "%prisonranksx_rankup_progress% &e%prisonranksx_rankup_percentage%"
+  actionbar-progress-updater: 40
+```  
+Actionbar that will be sent to players when they join till they leave that shows the progress to the next stage (rank, prestige, rebirth) you choose!.  
+```yaml
+Ranklist-gui:
+  title: "&6Ranks"
+```  
+the title of ranks gui list.  
+```yaml
+  constant-items:
+  - "slot=0 item=DIAMOND amount=1 name=&6Spaces_Of_Course lore=&eRanks_Space@&7List enchantments=durability:1 flags=HIDE_ENCHANTS"
+  - "slot=1 item=DIAMOND amount=1 name=&6Illegal_Enchantments lore=&eRanks@&7List@&6GUI enchantments=durability:1@sharpness:7 flags=HIDE_ENCHANTS"
+  - "slot=2 item=DIAMOND amount=1 name=&6_&6 lore=&eRanks@&7List@&6GUI enchantments=durability:1"
+  - "slot=3 item=DIRT amount=1 name=&3&lCustomName enchantments=durability:1 flags=HIDE_ENCHANTS"
+  - "slot=4 item=STONE amount=1"
+  - "slot=5 item=GLASS amount=1 name=&9Glass"
+  - "slot=6 item=DIAMOND amount=1 name=&4Same_Enchantment lore=&f&lDifferent_name enchantments=unbreaking:1 flags=HIDE_ENCHANTS"
+  - "slot=7 item=DIAMOND amount=1 name=&6_&6 lore=&eRanks@&7List@&6GUI enchantments=durability:1 flags=HIDE_ENCHANTS"
+  - "slot=8 item=DIAMOND amount=1 name=&6_&6 lore=&eRanks@&7List@&6GUI enchantments=durability:1 flags=HIDE_ENCHANTS"
+```  
+items that are not ranks so you can decorate your gui.  
+```yaml
+  allowed-slots: "9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55"
+```  
+where do you want to put the rank items in the gui?  
+```yaml
+  current-format:
+    itemNAME: "stained_clay;14"
+    itemAMOUNT: 1
+    itemDISPLAYNAME: "&a%currentrank_display%"
+    itemLORE: # placeholder api supported
+    - "&6Your current rank!"
+    itemENCHANTMENTS:
+    - DURABILITY 10
+    itemFLAGS:
+    - HIDE_ENCHANTS
+    itemCOMMANDS: # placeholder api supported. possible prefixes { (cancel-item_move),(closeinv),[op] <command>,[console] <command>,[player] <command>}
+    - "(cancel-item_move)"
+    - "[console] warp %currentrank%"
+```
+Rank item settings to be shown in the gui.
+```yaml
+    custom:
+      B:
+        itemLORE:
+        - "&4Your rank is B!"
+```
+If you want to overwrite the default rank item settings.
 # commands.yml
 Enable, Disable, Edit the plugin commands like you want. by disabling them they will never get registered in the server. and for the editable things are: aliases, command usage, permissions, permission messages...
 # messages.yml
