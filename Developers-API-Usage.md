@@ -52,4 +52,6 @@ public void onRebirth(XRebirthUpdateEvent e) {}
 PRXAPI api = new PRXAPI();
 // to edit ranks/prestiges/rebirths in game
 api.getPluginMainClass().manager;
+// leaderboard stuff
+api.getPluginMainClass().lbm;
 ```
