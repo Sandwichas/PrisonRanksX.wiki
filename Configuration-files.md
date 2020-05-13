@@ -208,8 +208,9 @@ or for a specific world [<worldname>] <permission>:
 #### delpermission
 (Optional) Pretty much the same as addpermission but instead of adding it deletes the permissions.  
 #### firework-builder
-(Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the power. and to enable this you must put _send-firework: true_ and here is an example of how it looks in the config:  
+(Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the spawn power. and to enable this you must put _send-firework: true_ and here is an example of how it looks in the config:  
 ```yaml
+    # you can put more than one value on color, fade and effect sections.
     send-firework: true
     firework-builder:
       flicker: true
@@ -218,6 +219,7 @@ or for a specific world [<worldname>] <permission>:
       - BALL_LARGE
       color:
       - RED
+      - BLUE
       fade:
       - WHITE
       power: 2
