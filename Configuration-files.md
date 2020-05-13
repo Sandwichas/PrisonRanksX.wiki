@@ -222,6 +222,12 @@ or for a specific world [<worldname>] <permission>:
       - WHITE
       power: 2
 ```  
+available effects:  
+- STAR  
+- CREEPER  
+- BURST  
+- BALL  
+- BALL_LARGE  
 available colors:  
 ##### Vanilla Colors
 name: AQUA aliases: <none>  
