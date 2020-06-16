@@ -137,11 +137,29 @@ Basically the messages for everything related to the plugin. you can edit them h
 # ranks.yml, prestiges.yml, rebirths.yml
 While ranks.yml has multi rank paths. these config files accept the same settings you can put for each one. and these settings are:
 #### display
-(Required) rank display name/prefix in chat, scoreboard, tab etc....
+(Required) rank display name/prefix in chat, scoreboard, tab etc.... 
+example:   
+```yaml
+      display: "&7[&9A&7]"
+```
 #### nextrank/nextprestige/nextrebirth
-(Required) which rank/prestige/rebirth you will be promoted to if you successfully met the requirements of that.
+(Required) which rank/prestige/rebirth you will be promoted to if you successfully met the requirements of that rank.  
+```yaml
+      nextrank: "B"
+      nextprestige: "P2"
+      nextrebirth: "R2"
+```  
+if the rank is the latest rank in ranks.yml or any other level config..  
+```yaml
+      nextrank: LASTRANK
+      nextprestige: LASTPRESTIGE
+      nextrebirth: LASTREBIRTH
+```  
 #### cost
 (Required) how much money it takes to get to the next rank/prestige/rebirth...
+```yaml
+      cost: 10000.0
+```  
 #### executecmds
 (Optional) what commands you want to be executed when you rankup to that rank? it accepts 3 prefixes  
 [console] \<command> = execute the command as a console.  
@@ -149,17 +167,29 @@ While ranks.yml has multi rank paths. these config files accept the same setting
 [player] \<command> = execute the command like a normal player with his permissions and nothing different.  
 \<command> = if there is no prefix the command will be executed as a console.  
 accepted-placeholders: %player%, %rankup% for rankup executecmds, %prestige% for prestige executecmds, %rebirth% ....  
+```yaml
+      executecmds:
+      - "[console] broadcast %player% ranked up to B"
+      - "[player] warp %rankup%"
+      - "[op] say I am bypassing my permissions"
+```  
 #### broadcast
 (Optional) sends a message to everyone in the server unless allworlds-broadcast option is false.  
 Basically to use it just put a list of message lines, the same you did for executecmds i.e \/  
 ```yaml
-broadcast:
-- "This is a broadcast message"
-- "This is another broadcast message"
+      broadcast:
+      - "&6This is a broadcast message"
+      - "&9This is another broadcast message"
+      - "&d&l%player% &6sucessfully ranked up!"
 ```
 accepted-placeholders are the same placeholders you can use for executecmds  
 #### msg
-(Optional) sends a message to yourself uses list format like the broadcast and executecmds  
+(Optional) sends a message to yourself uses list format like the broadcast and executecmds 
+```yaml
+      msg:
+      - "&9You ranked up!"
+      - "&6You got a rankup key :)"
+```  
 #### actionbar
 (Optional) sends an actionbar message which shows above the player's Hotbar, by default it's animated of it contains more than one line. and you can control the animation speed by changing the interval which works on ticks. and that is how it looks in the config.  
 ```yaml
@@ -177,7 +207,7 @@ accepted-placeholders are the same placeholders that you can use for broadcast a
 here is how it looks in config:  
 ```yaml
       actions:
-      - "[MESSAGE] Hi, i am being executed from actionutil plugin."
+      - "[MESSAGE] Hi, I am being executed from actionutil plugin."
 ```
 #### randomcmds
 (Optional) Don't like how executecmds always dispatch the same commands over and over again? then use this which has chances for commands so player can be lucky and earn great stuff.
@@ -188,20 +218,21 @@ here is an example of how it looks in config:
           chance: 70
           commands:
           - "say Random Console Command 1 with chance: 70%"
+          - "give %player% diamond 1"
         '2':
           chance: 30
           commands:
           - "say Random Console Command 2 with chance: 30%"
 ```
 #### addpermission
-(Optional) You don't want to add permissions by using executecmds? are they laggy? is a pain to you? then use this which supports permission to be added in a specific world or global. it uses Vault to add the permission which %90 of permission plugins use. so don't be afraid of using this. Yes it supports (LuckPerms, PEX, GM, UltraPermissions) and a lot of other plugins.  
+(Optional) You don't want to add permissions by using executecmds?  then use this which supports permission to be added in a specific world or global. it uses Vault to add the permission which %90 of permission plugins use. so don't be afraid of using this. Yes it supports (LuckPerms, PEX, GM, UltraPermissions) and a lot of other plugins.  
 so basically to add a permission in all worlds or the default world (according to your plugin):  
 ```yaml
       addpermission:
       - "essentials.warps.B"
 ```
-or for a specific world [<worldname>] <permission>:
-```
+or for a specific world [\<worldname>] <permission>:
+```yaml
       addpermission:
       - "[plots] essentials.fly"
 ```
@@ -259,5 +290,39 @@ name: SKYBLUE aliases: SKY_BLUE, SKY BLUE, BLUE_SKY, BLUE SKY
 name: TURQUOISE aliases: BLUEGREEN, BLUE_GREEN, BLUE GREEN  
 name: LIGHT_RED aliases: LIGHTRED, LIGHT RED  
 name: LIGHT_BLUE aliases: LIGHTBLUE, LIGHT BLUE  
+#### Custom settings for each config:  
+
+### ranks.yml  
+#### allow-prestige  
+this option allows you to prestige at any rank you want.  
+```yaml  
+      allow-prestige: true
+```
+### prestiges.yml
+#### rankup_cost_increase_percentage  
+increases rankup cost when you prestige to that prestige  
+if you are using the default expression then the value must be above 100 to increase.  
+```yaml
+      # increases rankup cost by %10
+      rankup_cost_increase_percentage: 110
+      # increases rankup cost by %15
+      rankup_cost_increase_percentage: 115
+```  
+### rebirths.yml
+#### prestige_cost_increase_percentage  
+works exactly like the rankup_cost_increase_percentage  
+```yaml
+  # increases next prestige cost by %900
+  prestige_cost_increase_percentage: 1000
+```
+#### required_prestiges
+how many prestiges are needed to rebirth. this is counted by this formula: ({rebirthNumber} + 1) * {prestigeNumber}  
+```yaml
+  # let's say this is rebirth 1, to rebirth to it you must be at prestige 100
+  required_prestiges: 100
+  # if it's rebirth 2, you must double the number to be the same as above.
+  required_prestiges: 200
+  # if you don't put this option then it will check if you are at the latest prestige
+```  
 # rankdata.yml, prestigedata.yml, rebirthdata.yml
 It's highly recommend to not touch these if you don't know what you are doing. but If you want to touch them make sure the server is offline to prevent data loss. these configuration files are the storage for players data contains (rank,path,prestige,rebirth) with players uuids.  
