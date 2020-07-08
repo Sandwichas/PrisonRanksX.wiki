@@ -3,7 +3,7 @@ To use PrisonRanksX API in your plugin all you have to do is in this code sectio
 public class Plugin extends JavaPlugin implements Listener {
   
   
-  // new variable
+  // new field
   PRXAPI api;
   
   public void onEnable() {
@@ -16,7 +16,11 @@ public class Plugin extends JavaPlugin implements Listener {
   public void onJoin(PlayerJoinEvent e) {
     // usage example
 	Player p = e.getPlayer();
+    // get player rank name
 	p.sendMessage("Your rank is: " + api.getPlayerRank(p));
+    // change player rank
+        api.setPlayerRankPath(p, new RankPath("Z", "default"));
+        p.sendMessage("Your rank has been changed to Z!");
   }
   
 }
