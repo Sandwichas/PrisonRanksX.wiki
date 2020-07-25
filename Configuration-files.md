@@ -163,7 +163,7 @@ if the rank is the latest rank in ranks.yml or any other level config..
 #### executecmds
 (Optional) what commands you want to be executed when you rankup to that rank? it accepts 3 prefixes  
 [console] \<command> = execute the command as a console.  
-[op] \<command> = execute the command but with temp operator permissions that only has access to the specific command.  
+[op] \<command> = execute the command but with temp operator permissions that only has access to this command.  
 [player] \<command> = execute the command like a normal player with his permissions and nothing different.  
 \<command> = if there is no prefix the command will be executed as a console.  
 accepted-placeholders: %player%, %rankup% for rankup executecmds, %prestige% for prestige executecmds, %rebirth% ....  
@@ -191,7 +191,7 @@ accepted-placeholders are the same placeholders you can use for executecmds
       - "&6You got a rankup key :)"
 ```  
 #### actionbar
-(Optional) sends an actionbar message which shows above the player's Hotbar, by default it's animated of it contains more than one line. and you can control the animation speed by changing the interval which works on ticks. and that is how it looks in the config.  
+(Optional) sends an actionbar message which shows above the player's Hotbar, by default it's animated if it contains more than one line. and you can control the animation speed by changing the interval which works on ticks. and that is how it looks in the config.  
 ```yaml
       actionbar:
         interval: 10
@@ -223,6 +223,8 @@ here is an example of how it looks in config:
           chance: 30
           commands:
           - "say Random Console Command 2 with chance: 30%"
+          - "give %player% dirt 1"
+          - "say Congratulations, You got the ultimate dirt!"
 ```
 #### addpermission
 (Optional) You don't want to add permissions by using executecmds?  then use this which supports permission to be added in a specific world or global. it uses Vault to add the permission which %90 of permission plugins use. so don't be afraid of using this. Yes it supports (LuckPerms, PEX, GM, UltraPermissions) and a lot of other plugins.  
@@ -238,6 +240,29 @@ or for a specific world [\<worldname>] <permission>:
 ```
 #### delpermission
 (Optional) Pretty much the same as addpermission but instead of adding it deletes the permissions.  
+```yaml
+      delpermission:
+      - "essentials.warps.A"
+      - "essentials.kits.A"
+      - "[plots] essentials.fly"
+```
+#### requirements
+(Optional) wanna add more requirements instead of just rankup/prestige/rebirth cost then use this  
+```yaml
+      requirements:
+      # number requirement
+      - "%ezblocks_blocks%>>1000" # 1000 broken blocks required to get promoted to the next level
+      - "%some_placeholder%>>500"
+      # string requirement
+      - "%vault_group%->Admin" # You must be an admin to ascend to the next level
+```
+#### custom-requirements-message
+(Optional) a message that shows up if you didn't met the requirements of that level  
+```yaml
+      custom-requirements-message:
+      - "&6You need to break &e1000 &6blocks to rankup!"
+      - "&4And you must be an admin too..."
+```
 #### firework-builder
 (Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the spawn power. and to enable this you must put _send-firework: true_ and here is an example of how it looks in the config:  
 ```yaml
