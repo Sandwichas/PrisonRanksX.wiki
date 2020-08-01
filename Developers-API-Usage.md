@@ -1,3 +1,10 @@
+dependency name: PrisonRanksX
+Put this on your plugin.yml:
+```yaml
+depend: [PrisonRanksX]
+// or
+softdepend: [PrisonRanksX]
+```
 To use PrisonRanksX API in your plugin all you have to do is in this code section:
 ```java
 public class Plugin extends JavaPlugin implements Listener {
