@@ -34,6 +34,9 @@ public class Plugin extends JavaPlugin implements Listener {
   @EventHandler
   public void onLogin(AsyncPlayerPreLoginEvent e) {
     Bukkit.broadcastMessage(e.getName() + " prestige is: " + api.getPlayerPrestige(e.getUniqueId()));
+    // in case you are using mc 1.5.2 or 1.6.4
+    UUID uuid = XUUID.getXUUID(e.getName());
+    Bukkit.broadcastMessage(e.getName() + " prestige is: " + api.getPlayerPrestige(uuid));
   } 
 }
 ```
