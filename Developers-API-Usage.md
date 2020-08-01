@@ -29,7 +29,12 @@ public class Plugin extends JavaPlugin implements Listener {
         api.setPlayerRankPath(p, new RankPath("Z", "default"));
         p.sendMessage("Your rank has been changed to Z!");
   }
-  
+ 
+  // you can access the player data asynchronously by using the uuid
+  @EventHandler
+  public void onLogin(AsyncPlayerPreLoginEvent e) {
+    Bukkit.broadcastMessage(e.getName() + " prestige is: " + api.getPlayerPrestige(e.getUniqueId()));
+  } 
 }
 ```
 ### Events:  
@@ -39,14 +44,22 @@ public class Plugin extends JavaPlugin implements Listener {
 @EventHandler
 public void onRankUpdate(XRankUpdateEvent e) {
   RankUpdateCause ruc = e.getCause();
-  e.getPlayer().sendMessage("Your rank changed because of " + ruc.toString());
+  Player p = e.getPlayer();
+  p.sendMessage("Your rank changed because of " + ruc.toString());
+  // there is not e.getRank() however you can use the api
+  api.getPlayerRank(p); // rank before the update
+  api.getPlayerNextRank(p); // rank after the update
+  // or when using a runTaskLater
+  Bukkit.getScheduler().runTaskLater(this, () -> {
+    api.getPlayerRank(p); // rank after the update
+  }, 1);
 }
 
 // Cancellable
 @EventHandler
 public void onAutoRankup(XAutoRankupEvent e) {}
 
-// Cancellable
+// Cancellable using XRankUpdateEvent RankUpdateCause.RANKUPMAX
 @EventHandler
 public void onRankupMax(XRankupMaxEvent e) {}
 
@@ -62,7 +75,5 @@ public void onRebirth(XRebirthUpdateEvent e) {}
 ```java
 PRXAPI api = new PRXAPI();
 // to edit ranks/prestiges/rebirths in game
-api.getPluginMainClass().manager;
-// leaderboard stuff
-api.getPluginMainClass().lbm;
+api.getPrisonRanksXManager();
 ```
