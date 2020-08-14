@@ -5,7 +5,7 @@ depend: [PrisonRanksX]
 // or
 softdepend: [PrisonRanksX]
 ```
-To use PrisonRanksX API in your plugin all you have to do is in this code section:
+To use PrisonRanksX API in your plugin all you have to do is on this code section:
 ```java
 public class Plugin extends JavaPlugin implements Listener {
   
@@ -17,6 +17,7 @@ public class Plugin extends JavaPlugin implements Listener {
     Bukkit.getPluginManager().registerEvents(this, this);
     // load the api
     api = new PRXAPI();
+    // just write api. and you will see all available methods
   }
 
   @EventHandler
@@ -33,10 +34,17 @@ public class Plugin extends JavaPlugin implements Listener {
   // you can access the player data asynchronously by using the uuid
   @EventHandler
   public void onLogin(AsyncPlayerPreLoginEvent e) {
-    Bukkit.broadcastMessage(e.getName() + " prestige is: " + api.getPlayerPrestige(e.getUniqueId()));
-    // in case you are using mc 1.5.2 or 1.6.4
-    UUID uuid = XUUID.getXUUID(e.getName());
-    Bukkit.broadcastMessage(e.getName() + " prestige is: " + api.getPlayerPrestige(uuid));
+    String prestigeName = api.getPlayerPrestige(e.getUniqueId());
+    String playerName = e.getName();
+    if(prestigeName != null) {
+       Bukkit.broadcastMessage(playerName + " prestige is: " + prestigeName);
+    } else {
+       Bukkit.broadcastMessage(playerName + " doesn't have a prestige");
+    }
+    // in case you are using mc version 1.5.2 or 1.6.4
+    // this will return player uuid (e.getUniqueId()) if the server is on 1.7+, but will return prisonranksx fake uuid for 1.6- servers
+    UUID uuid = XUUID.getXUUID(playerName);
+    Bukkit.broadcastMessage(playerName + " prestige is: " + api.getPlayerPrestige(uuid));
   } 
 }
 ```
@@ -79,4 +87,21 @@ public void onRebirth(XRebirthUpdateEvent e) {}
 PRXAPI api = new PRXAPI();
 // to edit ranks/prestiges/rebirths in game
 api.getPrisonRanksXManager();
+// access rank data
+api.getRank(String rankName);
+// how to use example:
+// get the data handler
+PrestigeDataHandler prestige = api.getPrestige("P1");
+// change prestige cost
+prestige.setCost(10.0);
+// put it on the storage
+api.getPrestigeStorage().put("P1", prestige);
+// done
+// not necessary but if you want to see it on prestiges.yml
+// create an async task
+Bukkit.getScheduler().runTaskAsynchronously(yourPlugin, () -> {
+  api.getPrestigeStorage().savePrestigesData();
+  api.getConfigManager().savePrestigesConfig();
+});
+// done
 ```
