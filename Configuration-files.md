@@ -248,11 +248,12 @@ or for a specific world [\<worldname>] <permission>:
 ```
 #### requirements
 (Optional) wanna add more requirements instead of just rankup/prestige/rebirth cost then use this  
+You must use **PlaceholderAPI** placeholders.  
 ```yaml
       requirements:
       # number requirement
       - "%ezblocks_blocks%>>1000" # 1000 broken blocks required to get promoted to the next level
-      - "%some_placeholder%>>500"
+      - "%some_placeholder%>>500" # Just an example, this placeholder is not real and it will break the rankup
       # string requirement
       - "%vault_group%->Admin" # You must be an admin to ascend to the next level
 ```
