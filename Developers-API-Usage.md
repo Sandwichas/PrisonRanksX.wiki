@@ -53,7 +53,7 @@ public class Plugin extends JavaPlugin implements Listener {
 
 // Cancellable
 @EventHandler
-public void onRankUpdate(XRankUpdateEvent e) {
+public void onRankUpdate(RankUpdateEvent e) {
   RankUpdateCause ruc = e.getCause();
   Player p = e.getPlayer();
   p.sendMessage("Your rank changed because of " + ruc.toString());
@@ -68,19 +68,30 @@ public void onRankUpdate(XRankUpdateEvent e) {
 
 // Cancellable
 @EventHandler
-public void onAutoRankup(XAutoRankupEvent e) {}
+public void onAutoRankup(AsyncAutoRankupEvent e) {}
 
-// Cancellable using XRankUpdateEvent RankUpdateCause.RANKUPMAX
+// Cancellable using RankUpdateEvent RankUpdateCause.RANKUPMAX
 @EventHandler
-public void onRankupMax(XRankupMaxEvent e) {}
-
-// Cancellable
-@EventHandler
-public void onPrestige(XPrestigeUpdateEvent e) {}
+public void onRankupMax(AsyncRankupMaxEvent e) {}
 
 // Cancellable
 @EventHandler
-public void onRebirth(XRebirthUpdateEvent e) {}
+public void onPrestige(PrestigeUpdateEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onRebirth(RebirthUpdateEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onAutoPrestige(AsyncAutoPrestigeEvent e) {}
+
+// Cancellable
+@EventHandler
+public void onPrePrestigeMax(PrePrestigeMaxEvent e) {}
+
+@EventHandler
+public void onPrestigeMax(AsyncPrestigeMaxEvent e) {}
 ```
 ### Other stuff:
 ```java
@@ -101,6 +112,7 @@ api.getPrestigeStorage().put("P1", prestige);
 // create an async task
 Bukkit.getScheduler().runTaskAsynchronously(yourPlugin, () -> {
   api.getPrestigeStorage().savePrestigesData();
+  // only if you are not using mysql.
   api.getConfigManager().savePrestigesConfig();
 });
 // done
