@@ -257,10 +257,10 @@ You must use **PlaceholderAPI** placeholders.
       # string requirement
       - "%vault_group%->Admin" # You must be an admin to ascend to the next level
 ```
-#### custom-requirements-message
+#### custom-requirement-message
 (Optional) a message that shows up if you didn't met the requirements of that level  
 ```yaml
-      custom-requirements-message:
+      custom-requirement-message:
       - "&6You need to break &e1000 &6blocks to rankup!"
       - "&4And you must be an admin too..."
 ```
