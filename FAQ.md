@@ -59,7 +59,7 @@ MySQL:
   autoReconnect: true
   useCursorFetch: true
 ```
-After that you have to enable one of these options inside config.yml under Options section:  
+After that, you have to enable one of these options inside config.yml under Options section:  
 ```yaml
   save-on-leave: false <----- change to true
 ```
@@ -68,6 +68,6 @@ or
   forcesave: false <----- change to true
 ```
 However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
-
+And of course you have to do that in every server prisonranksx is installed on.  
 Link to PrisonRanksX: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
 
