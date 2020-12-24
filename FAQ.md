@@ -11,10 +11,9 @@ or just give them this permission: "prisonranksx.rankup.<nextrank>".
 #### The placeholders do not work.  
 You must install [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) plugin in your server or [MVdWPlaceholderAPI](https://www.spigotmc.org/resources/mvdwplaceholderapi.11182/) if you are using one of MVdW plugins.  
 #### How do I setup luckperms to work with PrisonRanksX?
-Since many people are having issues understanding how to make prisonranksx to work with luckperms I decided to write this.  
 There are 2 ways to do that.  
 Method 1:  
-It's pretty simple. all you have to do is change this:  
+It's pretty simple. All you have to do is change this:  
 ```yaml
   # Want vault plugin to handle the ranks instead of prisonranksx? then use this.
   rankup-vault-groups: false
@@ -45,6 +44,30 @@ Ranks:
       executecmds:
      - "lp user %player% parent set C"
 ```
+#### How do I setup PrisonRanksX to sync ranks and player data across the network (BUNGEECORD)  
+You can do that by enabling mysql and changing the settings in config.yml  
+```yaml
+MySQL:
+  enable: false <----- change to true
+  host: localhost
+  port: 3306
+  database: test
+  table: prisonranksx
+  username: root
+  password: "123"
+  useSSL: false
+  autoReconnect: true
+  useCursorFetch: true
+```
+After that you have to enable one of these options inside config.yml under Options section:  
+```yaml
+  save-on-leave: false <----- change to true
+```
+or
+```yaml
+  forcesave: false <----- change to true
+```
+However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
 
 Link to PrisonRanksX: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
 
