@@ -2,12 +2,16 @@
 #### Command - Permission - Description  
 /rankup - prisonranksx.rankup - promote your self to the next rank  
 /rankupmax - prisonranksx.rankupmax - rankup to the latest rank you can reach with your money  
+/prestigemax - prisonranksx.prestigemax - prestige to the highest prestige you can afford  
 /autorankup - prisonranksx.autorankup - automatically rankup whenever you have enough money to rankup  
+/autoprestige - prisonranksx.autoprestige - automatically prestige as long as there is enough money in your pocket   
 /ranks - prisonranksx.ranks - shows a list of the available ranks  
 /prestige - prisonranksx.prestige - prestige to the next prestige  
 /prestiges - prisonranksx.prestiges - list server prestiges  
 /rebirth - prisonranksx.rebirth - get reborn again  
 /rebirths - prisonranksx.rebirths - sends a list of the available rebirths  
+/topprestiges - prisonranksx.topprestiges - a leaderboard of the players with the highest prestige levels  
+/toprebirths - prisonranksx.toprebirths - a leaderboard of the players with the highest rebirth levels  
 ### Admin Commands  
 #### Command _Usage - Description  
 \<> = required, [] = can be ignored (optional)  
@@ -27,7 +31,7 @@ All admin commands needs one permission: prisonranksx.admin
 /prx delrank \<name> [path] - deletes the rank for ever.  
 /prx setdefaultrank \<name> - set the default rank that players will get when they join the server.  
 /prx setlastrank \<name> - set the last rank players can get to.  
-/prx setrank \<player> \<rank> [path] - set the player to a specific rank, and a specific path if you wrote a pathname.  
+/prx setrank \<player> \<rank> [path] - set the player to a specific rank, and a specific path if you write a pathname.  
 /prx resetrank \<player> [path] - resets the player rank.  
 /forcerankup \<player> - force a rank promotion to a player without losing money. <player> can be * which means all players.  
 prestige and rebirth commands are self explanatory.  
