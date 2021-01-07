@@ -69,5 +69,19 @@ or
 ```
 However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
 And of course you have to do that in every server prisonranksx is installed on.  
+#### What's the difference between ranks, prestiges, and rebirths?  
+There are some differences that you the operator decide in order for each stage to be unique.  
+But one of the differences between the ranks and prestiges is that you will always have a rank no matter what.  
+On the other hand, you will only get a prestige once you reach the latest rank.  
+And now to things that server owners are used to do to make prestiges differ from ranks:  
+* Reset Money - resetting player money when the player prestiges to make it more challenging to level up. Speaking of leveling up let's go to the next one  
+* Reset Rank - reset player rank after he prestiges. That way he will need more time to rankup to the next rank.  
+* Rankup Cost Increase Percentage - increase rankup prices after prestiging which makes it more difficult to rankup. 
+* Prestige Key - server owners might use a crate keys plugin to reward players after they prestige. Which encourages players to spend more time grinding on your server.  
+* Money Multiplier/Booster - sometimes we give the players a money multiplier to help them ascend to higher prestiges faster or maybe even ranking up faster if there is no rankup cost increase percentage for that prestige.  
+* Season End Rewards - nowadays there are a lot of servers with that seasonal thing. Which includes resetting all players data and then giving the players with the highest prestige a reward such as a paid rank for free or a crate with insane prizes for the next season.  
+* Prestige Mines - you can also add custom mines for players who reach a certain level of prestiges.  
+And now for the rebirths. Actually it all depends on you. However, the main concept of rebirths is to reset player rank and prestige in return of a big reward. It's like a personal season reset for single player. You can simply take some things from the prestige and rank differences section and put them for the rebirth. And you maybe you can enhance them too.  
+
 Link to PrisonRanksX: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
 
