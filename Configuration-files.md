@@ -84,6 +84,49 @@ The time between rankups, prestiges when you enable the autorankup, autoprestige
   actionbar-progress-format: "%prisonranksx_rankup_progress% &e%prisonranksx_rankup_percentage%"
   actionbar-progress-updater: 40
 ```  
+Use at your own risk as a replacement of actionbar progress.
+```yaml
+  expbar-progress: false
+  expbar-progress-updater: 10
+  expbar-progress-format: "%prisonranksx_rankup_percentage%"
+```  
+It's highly recommended to set this to true, so the data gets saved every (autosave-time) ticks. `save-notification` is to show you that the data has been successfully saved.  
+```yaml
+  autosave: true
+  autosave-time: 18000
+  save-notification: true
+```  
+`save-on-leave` is good for servers that often crash. On the other hand, `forcesave` might be laggy for servers with HDD drivers.  
+```yaml
+  forcesave: false
+  save-on-leave: true
+```  
+If you have a warp command followed by `[player]` prefix, it will be filtered. It will only execute the warp command of the latest rankup instead of uselessly executing them all.  
+```yaml
+  rankupmax-warp-filter: false
+```  
+Allows the plugin to wish you a merry christmas, a happy halloween, and a happy valentine when their time is near, and spawns custom particles when you prestige, related to that holiday theme. In addition, the command `/prx` will have a color style related to that holiday.  
+```yaml
+  allow-easter-eggs: true
+```  
+This enables filtering player status into the commands /topprestiges, and /toprebirths, so you can have leaderboards in your server showing players with the highest prestige and rebirth.
+```yaml
+  enable-leaderboard: true
+```  
+There are four different types of prestigemax instead of one like rankupmax. Each one of these letters represent a word.  
+AMTQ = AsyncMultiThreadedQueue || Fastest way to prestigemax, supports infinite prestiges. Might be buggy for some people.  
+ASTQ = AsyncSingleThreadedQueue || Similar to the one above, less buggy, but doesn't support infinite prestiges.  
+AR = AsyncRegular || Works perfectly just like rankupmax. However, it doesn't support infinite prestige.  
+ARS = AsyncRegularSilent || Same as above, but makes you prestige up without any message or anything that tells you that you prestiged up.  
+```yaml
+  prestigemax-type: "AMTQ"
+```  
+Allows the use of infinite_prestige.yml config file, and ignores prestiges.yml.  
+Infinite Prestige uses much much lower ram, but higher cpu. Which garantee you that you can have over 1 billion prestiges if you wanted.  
+Normal Prestige uses normal amount of ram, much lower cpu. If you aren't going to have a lot of prestiges. Then, use this instead by disabling infinte-prestige.
+```yaml
+  infinite-prestige: false
+```  
 Actionbar that will be sent to players when they join till they leave that shows the progress to the next stage (rank, prestige, rebirth) you choose!.  
 ```yaml
 Ranklist-gui:
