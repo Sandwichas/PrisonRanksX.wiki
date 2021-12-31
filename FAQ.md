@@ -13,7 +13,8 @@ You must install [PlaceholderAPI](https://www.spigotmc.org/resources/placeholder
 #### How do I setup luckperms to work with PrisonRanksX?
 There are 2 ways to do that.  
 Method 1:  
-It's pretty simple. All you have to do is change this:  
+  
+  It's pretty simple. All you have to do is change this:  
 ```yaml
   # Want vault plugin to handle the ranks instead of prisonranksx? then use this.
   rankup-vault-groups: false
@@ -29,10 +30,10 @@ to:
 ```
 * change rankup-vault-groups to true
 * change rankup-vault-groups-plugin to LuckPerms or Vault  
+
 Method 2:  
-The idea of this method is setting the player luckperms group when he rankup  
-by adding a command to executecmds list  
-so to do it:  
+  
+  The idea of this method is setting the player luckperms group when he/she rankup by adding a command to executecmds list, so to do it:  
 ```yaml
 Ranks:
   default:
@@ -69,6 +70,8 @@ or
 ```
 However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
 And of course you have to do that in every server prisonranksx is installed on.  
+#### Should I use infinite prestige or normal prestige?
+It depends on your needs. Normal prestige is good enough for non-op prison servers since most of the time they don't have much prestiges. On the other hand, infinite prestige is more than good for op prison servers. Just saying if you're familiar with the following: Normal prestige prestiges get cached and loaded on server start up which can negatively impact server start up speed if you have about 10k prestiges for example. In contrast, infinite prestige prestiges don't cached while still being as fast the normal system. How? This is because in infinite prestige you're forced to use a number system unlike the normal prestige in which you can name the prestige whatever you want. Also, you don't have to configure settings for each prestige. In other words, {Infinite Prestige -> One Prestige Handler -> All Prestiges} | {Normal Prestige -> One Prestige Handler, For Each Prestige} ==>> {Infinite Prestige -> Uses CPU more than RAM} | {Normal Prestige -> Uses RAM more than CPU}  
 #### What's the difference between ranks, prestiges, and rebirths?  
 There are some differences that you the operator decide in order for each stage to be unique.  
 But one of the differences between the ranks and prestiges is that you will always have a rank no matter what.  
