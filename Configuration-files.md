@@ -1,51 +1,51 @@
 There are 9 different configuration files in PrisonRanksX each has a specific job and 3 of them you shouldn't touch.
 # config.yml
-Controls essential stuff for the plugin, while everything is already documented in the config. but here is a quick explanation:  
+Controls essential stuff for the plugin, while everything is already documented in the config, here is a quick explanation:  
 
 ```yaml
 worlds:
 - disabled_world
 - another_world
 ```  
-disable worlds from messing with prisonranksx chat-formatting, commands, ranks, prestiges, and rebirths.  
+Prevent worlds from messing with PrisonRanksX chat-formatting, commands, ranks, prestiges, and rebirths.  
 ```yaml
 Options:
   rank-enabled: true
   prestige-enabled: true
   rebirth-enabled: true
 ```  
-if you don't want one of these to be used in your server just disable em.  
+If you don't want one of these to be used in your server, just set them to false.  
 ```yaml
   force-display-order: '{rebirth}{prestige}{rank}'
 ```  
-the order of force display setting format.  
+The order of force display setting format.  
 ```yaml
   force-rank-display: true
   force-prestige-display: true
   force-rebirth-display: true
 ```  
-show the rank or prestige or rebirth display name/prefix before the player name according to `force-display-order` without using a placeholder. <!> doesn't work for DeluxeChat (must use _PlaceholderAPI_ placeholders instead).  
+Show the rank or prestige or rebirth display name/prefix before the player name according to `force-display-order` without using a placeholder. <!> Doesn't work for DeluxeChat (must use _PlaceholderAPI_ placeholders instead).  
 ```yaml
   no-prestige-display: ""
   no-rebirth-display: ""
 ```  
-how do you want the prestige and rebirth displayed when you don't have any one of them in chat? (this is for both chat placeholders& force display).  
+How do you want the prestige and rebirth to be displayed when you don't have any one of them in chat? (this is for both chat placeholders & force display). For PlaceholderAPI, go to the PlaceholderAPI section.  
 ```yaml
   allworlds-broadcast: false
 ```  
-if true bypasses disabled worlds and broadcast the `msg: []` section in ranks & prestiges & rebirths in every world on the server.  
+If true bypasses disabled worlds and broadcast the `msg: []` section in ranks & prestiges & rebirths to every world on the server.  
 ```yaml
   send-rankupmsg: true
   send-prestigemsg: true
   send-rebirthmsg: true
 ```
-if you want the message in messages.yml to be sent to the player who got promoted by rankingup etc... then set it to true.  
+If you want the message in messages.yml to be sent to the player who got promoted by ranking up, prestiging, etc..., then set it to true.  
 ```yaml
   GUI-RANKLIST: false
   GUI-PRESTIGELIST: false
   GUI-REBIRTHLIST: false
 ```  
-If you want to list the ranks or prestiges or rebirths in a GUI instead of the chat. then set to true. this can be configured in `Ranklist-gui` or `Prestigelist-gui` or `Rebirthlist-gui` sections in config.yml.  
+If you want to list the ranks or prestiges or rebirths in a GUI instead of the chat. Then, set it to true. This can be configured in `Ranklist-gui`, `Prestigelist-gui`, or `Rebirthlist-gui` sections in config.yml.  
 ```yaml
   prestigesound-name: "LEVEL_UP"
   prestigesound-volume: 1.0
@@ -57,77 +57,76 @@ If you want to list the ranks or prestiges or rebirths in a GUI instead of the c
   rebirthsound-volume: 1.0
   rebirthsound-pitch: 1.0
 ```  
-Sounds that will be played upon a rankup or prestige etc..., can be disabled if you set to empty like this for example: `prestigesound-name: ""`.  
+Sounds that will be played upon a rankup, prestige, etc..., can be disabled if you set to empty like this for example: `prestigesound-name: ""`.  
 ```yaml
  per-rank-permission: false
 ```  
-If you want for every rank to have a specific permission to rankup to. permission: prisonranksx.rankup.\<rankup>  
+If you want for every rank to have a specific permission to rankup to. The permission is: prisonranksx.rankup.\<rankup>  
 ```yaml
   rankupmax-broadcastlastrankonly: true
   rankupmax-msglastrankonly: true
   rankupmax-rankupmsglastrankonly: true
 ```  
-If you don't want your server chat to be spammed with rankup messages and broadcast messages. then set it to true.  
+If you don't want your server chat to be spammed with rankup messages and broadcast messages each time a player ranks up within rankupmax. Then, set it to true.  
 ```yaml
   rankup-vault-groups: false
   rankup-vault-groups-plugin: Vault
 ```  
-If you want a permission plugin to change the player group upon rankup to the rank he ranked up to. set it to true, rankup-vault-groups-plugin accepts: `Vault,GroupManager,PermissionsEX,LuckPerms` vault is for every permission plugin. using it will be the best option.  
+If you want a permission plugin to change the player group upon rankup to the rank he ranked up to, set it to true. `rankup-vault-groups-plugin` accepts: `Vault,GroupManager,PermissionsEX,LuckPerms` Vault is for every permission plugin that's not directly supported.    
 ```yaml
   autorankup-delay: 1
   autoprestige-delay: 20
 ```
-The time between rankups, prestiges when you enable the autorankup, autoprestige using the commands `/autorankup, /autoprestige`.  
+The time between rankups and prestiges when you enable the autorankup and autoprestige using the commands `/autorankup, /autoprestige`.  
 ```yaml
   actionbar-progress: true
   actionbar-progress-only-pickaxe: true
   actionbar-progress-format: "%prisonranksx_rankup_progress% &e%prisonranksx_rankup_percentage%"
   actionbar-progress-updater: 40
 ```  
-Use at your own risk as a replacement of actionbar progress.
+`actionbar-progress: true` = should we show a progress bar above player hotbar?  
+`actionbar-progress-only-pickaxe` = should we show the actionbar only while holding a diamond pickaxe?  
+`actionbar-progress-format: "%prisonranksx_rankup_progress% &e%prisonranksx_rankup_percentage%"` =  to be displayed above in the actionbar.  
+`actionbar-progress-updater: 40` = Time taken to update players actionbar.  
 ```yaml
   expbar-progress: false
   expbar-progress-updater: 10
   expbar-progress-format: "%prisonranksx_rankup_percentage%"
 ```  
-It's highly recommended to set this to true, so the data gets saved every (autosave-time) ticks. `save-notification` is to show you that the data has been successfully saved.  
+Not recommended to enable. Can get very buggy. Use at your own risk!
 ```yaml
   autosave: true
   autosave-time: 18000
   save-notification: true
 ```  
-`save-on-leave` is good for servers that often crash. On the other hand, `forcesave` might be laggy for servers with HDD drivers.  
+It's highly recommended to set this to true, so the data gets saved every (autosave-time) ticks. `save-notification` is to show you that the data has been successfully saved.  
 ```yaml
   forcesave: false
   save-on-leave: true
 ```  
-If you have a warp command followed by `[player]` prefix, it will be filtered. It will only execute the warp command of the latest rankup instead of uselessly executing them all.  
+`save-on-leave` is good for servers that often crash. On the other hand, `forcesave` might be laggy for servers with HDD drivers.  
 ```yaml
   rankupmax-warp-filter: false
 ```  
-Allows the plugin to wish you a merry christmas, a happy halloween, and a happy valentine when their time is near, and spawns custom particles when you prestige, related to that holiday theme. In addition, the command `/prx` will have a color style related to that holiday.  
+If you have a warp command followed by `[player]` prefix, it will be filtered. It will only execute the warp command of the latest rankup instead of uselessly executing them all.  
 ```yaml
   allow-easter-eggs: true
 ```  
-This enables filtering player status into the commands /topprestiges, and /toprebirths, so you can have leaderboards in your server showing players with the highest prestige and rebirth.
+Allows the plugin to wish you a merry christmas, a happy halloween, and a happy valentine when their time is near, and spawns custom particles when you prestige, related to that holiday theme. In addition, the command `/prx` will have a color style related to that holiday.
 ```yaml
   enable-leaderboard: true
 ```  
-There are four different types of prestigemax instead of one like rankupmax. Each one of these letters represent a word.  
-AMTQ = AsyncMultiThreadedQueue || Fastest way to prestigemax, supports infinite prestiges. Might be buggy for some people.  
-ASTQ = AsyncSingleThreadedQueue || Similar to the one above, less buggy, but doesn't support infinite prestiges.  
-AR = AsyncRegular || Works perfectly just like rankupmax. However, it doesn't support infinite prestige.  
-ARS = AsyncRegularSilent || Same as above, but makes you prestige up without any message or anything that tells you that you prestiged up.  
+This enables filtering player status into the commands /topprestiges, and /toprebirths, so you can have leaderboards in your server showing players with the highest prestige and rebirth.  
 ```yaml
   prestigemax-type: "AMTQ"
 ```  
-Allows the use of infinite_prestige.yml config file, and ignores prestiges.yml.  
-Infinite Prestige uses much much lower ram, but higher cpu. Which garantee you that you can have over 1 billion prestiges if you wanted.  
-Normal Prestige uses normal amount of ram, much lower cpu. If you aren't going to have a lot of prestiges. Then, use this instead by disabling infinte-prestige.
+Do not edit this unless the developer tells you to do so.  
 ```yaml
   infinite-prestige: false
 ```  
-Actionbar that will be sent to players when they join till they leave that shows the progress to the next stage (rank, prestige, rebirth) you choose!.  
+Allows the use of infinite_prestige.yml config file, and ignores prestiges.yml.  
+Infinite Prestige uses much much lower ram, but higher cpu. Which garantee you that you can have over 1 billion prestiges if you wanted.  
+Normal Prestige uses average amount of ram, much lower cpu. If you aren't going to have a lot of prestiges. Then, use this instead by disabling infinte-prestige.  
 ```yaml
 Ranklist-gui:
   title: "&6Ranks"
@@ -172,13 +171,13 @@ Rank item settings to be shown in the gui.
         itemLORE:
         - "&4Your rank is B!"
 ```
-If you want to overwrite the default rank item settings.
+If you want to overwrite the default rank item settings.  
 # commands.yml
-Enable, Disable, Edit the plugin commands like you want. by disabling them they will never get registered in the server. and for the editable things are: aliases, command usage, permissions, permission messages...
+Enable, disable, and edit the plugin commands like you want. By disabling them, they will never get registered in the server. These are the editable things: aliases, command usage, permissions, permission messages.  
 # messages.yml
-Basically the messages for everything related to the plugin. you can edit them here as you like.
+Basically, the messages for everything related to the plugin. You can edit them here as you like.
 # ranks.yml, prestiges.yml, rebirths.yml
-While ranks.yml has multi rank paths. these config files accept the same settings you can put for each one. and these settings are:
+While ranks.yml has multi rank paths, these config files accept the same settings you can put for each one, and these settings are:  
 #### display
 (Required) rank display name/prefix in chat, scoreboard, tab etc.... 
 example:   
@@ -192,7 +191,7 @@ example:
       nextprestige: "P2"
       nextrebirth: "R2"
 ```  
-if the rank is the latest rank in ranks.yml or any other level config..  
+If the rank is the latest rank in ranks.yml or any other level config..  
 ```yaml
       nextrank: LASTRANK
       nextprestige: LASTPRESTIGE
@@ -244,17 +243,17 @@ accepted-placeholders are the same placeholders you can use for executecmds
         - "&3Congratulations!"
         - "&bCongratulations!"
 ```
-accepted-placeholders are the same placeholders that you can use for broadcast and executecmds. and keep in mind that interval works on ticks and 20 ticks = 1 second. which means 10 ticks = 0.5 seconds.  
+accepted-placeholders are the same placeholders that you can use for broadcast and executecmds, and keep in mind that the interval works on ticks and 20 ticks = 1 second, which means 10 ticks = 0.5 seconds.  
 #### actions
-(Optional) there are actions that I didn't implement in the plugin? you can use this by installing ActionUtil plugin in your server. which allows you to do various actions upon rankup, prestige, rebirth
-here is how it looks in config:  
+(Optional) there are actions that I didn't implement in the plugin? You can use this by installing ActionUtil plugin in your server, which allows you to perform various actions upon rankup, prestige, rebirth  
+Here is how it looks in config:  
 ```yaml
       actions:
       - "[MESSAGE] Hi, I am being executed from actionutil plugin."
 ```
 #### randomcmds
-(Optional) Don't like how executecmds always dispatch the same commands over and over again? then use this which has chances for commands so player can be lucky and earn great stuff.
-here is an example of how it looks in config:  
+(Optional) If you want certain commands to be executed depending on a player luck.  
+Here is an example of how it looks in config:  
 ```yaml
       randomcmds:
         '1':
@@ -270,8 +269,8 @@ here is an example of how it looks in config:
           - "say Congratulations, You got the ultimate dirt!"
 ```
 #### addpermission
-(Optional) You don't want to add permissions by using executecmds?  then use this which supports permission to be added in a specific world or global. it uses Vault to add the permission which %90 of permission plugins use. so don't be afraid of using this. Yes it supports (LuckPerms, PEX, GM, UltraPermissions) and a lot of other plugins.  
-so basically to add a permission in all worlds or the default world (according to your plugin):  
+(Optional) Gives a permission to the player. Note that this is faster than running commands because it runs asynchronously.  
+So basically to add a permission in all worlds or the default world (according to your plugin):  
 ```yaml
       addpermission:
       - "essentials.warps.B"
@@ -282,7 +281,7 @@ or for a specific world [\<worldname>] <permission>:
       - "[plots] essentials.fly"
 ```
 #### delpermission
-(Optional) Pretty much the same as addpermission but instead of adding it deletes the permissions.  
+(Optional) Pretty much the same as addpermission, but instead of adding it deletes the permissions.  
 ```yaml
       delpermission:
       - "essentials.warps.A"
@@ -290,7 +289,7 @@ or for a specific world [\<worldname>] <permission>:
       - "[plots] essentials.fly"
 ```
 #### requirements
-(Optional) wanna add more requirements instead of just rankup/prestige/rebirth cost then use this  
+(Optional) wanna add more requirements other than just rankup/prestige/rebirth cost. Then use this:  
 You must use **PlaceholderAPI** placeholders.  
 ```yaml
       requirements:
@@ -301,14 +300,14 @@ You must use **PlaceholderAPI** placeholders.
       - "%vault_group%->Admin" # You must be an admin to ascend to the next level
 ```
 #### custom-requirement-message
-(Optional) a message that shows up if you didn't met the requirements of that level  
+(Optional) a message that shows up if you didn't met the requirements of that level   
 ```yaml
       custom-requirement-message:
       - "&6You need to break &e1000 &6blocks to rankup!"
       - "&4And you must be an admin too..."
 ```
 #### firework-builder
-(Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the spawn power. and to enable this you must put _send-firework: true_ and here is an example of how it looks in the config:  
+(Optional) sends a firework with your choice of colors, effects, fade colors, flicker or not, trail or not, and the spawn power. And to enable this, you must put _send-firework: true_ and here is an example of how it looks in the config:  
 ```yaml
     # you can put more than one value on color, fade and effect sections.
     send-firework: true
@@ -324,53 +323,57 @@ You must use **PlaceholderAPI** placeholders.
       - WHITE
       power: 2
 ```  
-available effects:  
-- STAR  
-- CREEPER  
-- BURST  
-- BALL  
-- BALL_LARGE  
-available colors:  
-##### Vanilla Colors
-name: AQUA aliases: <none>  
-name: BLACK aliases: <none>  
-name: BLUE aliases: DARKBLUE, DARK_BLUE  
-name: FUCHSIA aliases: PINK  
-name: GRAY aliases: GREY  
-name: GREEN aliases: DARKGREEN, DARK_GREEN  
-name: LIME aliases: LIGHTGREEN, LIGHT_GREEN  
-name: MAROON aliases: <none>  
-name: NAVY aliases: <none>  
-name: OLIVE aliases: <none>  
-name: ORANGE aliases: <none>  
-name: PURPLE aliases: DARKPURPLE, DARK_PURPLE  
-name: RED aliases: DARKRED, DARK_RED  
-name: SILVER aliases: LIGHTGRAY, LIGHT_GRAY, LIGHTGREY, LIGHT_GREY  
-name: TEAL aliases: <none>  
-name: WHITE aliases: <none>  
-name: YELLOW aliases: <none>  
-##### Custom Colors  
-name: LIGHT_PURPLE aliases: LIGHTPURPLE, LIGHT PURPLE  
-name: GOLD aliases: <none>  
-name: CYAN aliases: <none>  
-name: BROWN aliases: <none>  
-name: LIGHT_YELLOW aliases: LIGHTYELLOW, LIGHT YELLOW  
-name: SKYBLUE aliases: SKY_BLUE, SKY BLUE, BLUE_SKY, BLUE SKY  
-name: TURQUOISE aliases: BLUEGREEN, BLUE_GREEN, BLUE GREEN  
-name: LIGHT_RED aliases: LIGHTRED, LIGHT RED  
-name: LIGHT_BLUE aliases: LIGHTBLUE, LIGHT BLUE  
+#### Available effects:  
+
+* STAR  
+* CREEPER  
+* BURST  
+* BALL  
+* BALL_LARGE
+
+#### Available colors:  
+
+* ##### Vanilla Colors
+* name: AQUA aliases: <none>  
+* name: BLACK aliases: <none>  
+* name: BLUE aliases: DARKBLUE, DARK_BLUE  
+* name: FUCHSIA aliases: PINK  
+* name: GRAY aliases: GREY  
+* name: GREEN aliases: DARKGREEN, DARK_GREEN  
+* name: LIME aliases: LIGHTGREEN, LIGHT_GREEN  
+* name: MAROON aliases: <none>  
+* name: NAVY aliases: <none>  
+* name: OLIVE aliases: <none>  
+* name: ORANGE aliases: <none>  
+* name: PURPLE aliases: DARKPURPLE, DARK_PURPLE  
+* name: RED aliases: DARKRED, DARK_RED  
+* name: SILVER aliases: LIGHTGRAY, LIGHT_GRAY, LIGHTGREY, LIGHT_GREY  
+* name: TEAL aliases: <none>  
+* name: WHITE aliases: <none>  
+* name: YELLOW aliases: <none>  
+* ##### Custom Colors  
+* name: LIGHT_PURPLE aliases: LIGHTPURPLE, LIGHT PURPLE  
+* name: GOLD aliases: <none>  
+* name: CYAN aliases: <none>  
+* name: BROWN aliases: <none>  
+* name: LIGHT_YELLOW aliases: LIGHTYELLOW, LIGHT YELLOW  
+* name: SKYBLUE aliases: SKY_BLUE, SKY BLUE, BLUE_SKY, BLUE SKY  
+* name: TURQUOISE aliases: BLUEGREEN, BLUE_GREEN, BLUE GREEN  
+* name: LIGHT_RED aliases: LIGHTRED, LIGHT RED  
+* name: LIGHT_BLUE aliases: LIGHTBLUE, LIGHT BLUE  
+ 
 #### Custom settings for each config:  
 
 ### ranks.yml  
 #### allow-prestige  
-this option allows you to prestige at any rank you want.  
+This option allows you to prestige at any rank you want.  
 ```yaml  
       allow-prestige: true
 ```
 ### prestiges.yml
 #### rankup_cost_increase_percentage  
 increases rankup cost when you prestige to that prestige  
-if you are using the default expression then the value must be above 100 to increase.  
+if you are using the default expression, then the value must be above 100 for it to increase.  
 ```yaml
       # increases rankup cost by %10
       rankup_cost_increase_percentage: 110
@@ -385,7 +388,7 @@ works exactly like the rankup_cost_increase_percentage
   prestige_cost_increase_percentage: 1000
 ```
 #### required_prestiges
-how many prestiges are needed to rebirth. this is counted by this formula: ({rebirthNumber} + 1) * {prestigeNumber}  
+how many prestiges are needed to rebirth. This is counted by this formula: ({rebirthNumber} + 1) * {prestigeNumber}  
 ```yaml
   # let's say this is rebirth 1, to rebirth to it you must be at prestige 100
   required_prestiges: 100
@@ -394,4 +397,4 @@ how many prestiges are needed to rebirth. this is counted by this formula: ({reb
   # if you don't put this option then it will check if you are at the latest prestige
 ```  
 # rankdata.yml, prestigedata.yml, rebirthdata.yml
-It's highly recommend to not touch these if you don't know what you are doing. but If you want to touch them make sure the server is offline to prevent data loss. these configuration files are the storage for players data contains (rank,path,prestige,rebirth) with players uuids.  
+It's highly recommend to not touch these if you don't know what you are doing, but if you want to touch them make sure the server is offline to prevent data loss. These configuration files are the storage for players data contains (rank,path,prestige,rebirth) with players uuids.  
