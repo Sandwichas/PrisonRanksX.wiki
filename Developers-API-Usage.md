@@ -1,11 +1,11 @@
-dependency name: PrisonRanksX
-Put this on your plugin.yml:
+Dependency name: PrisonRanksX  
+Add this to your plugin.yml, so PrisonRanksX starts before your plugin starts:  
 ```yaml
 depend: [PrisonRanksX]
 // or
 softdepend: [PrisonRanksX]
 ```
-To use PrisonRanksX API in your plugin all you have to do is on this code section:
+To use PrisonRanksX API in your plugin, all you have to do is written on this code section:
 ```java
 public class Plugin extends JavaPlugin implements Listener {
   
@@ -17,7 +17,7 @@ public class Plugin extends JavaPlugin implements Listener {
     Bukkit.getPluginManager().registerEvents(this, this);
     // load the api
     api = new PRXAPI();
-    // just write api. and you will see all available methods
+    // just write api. and you will see all of the available methods
   }
 
   @EventHandler
@@ -41,10 +41,6 @@ public class Plugin extends JavaPlugin implements Listener {
     } else {
        Bukkit.broadcastMessage(playerName + " doesn't have a prestige");
     }
-    // in case you are using mc version 1.5.2 or 1.6.4
-    // this will return player uuid (e.getUniqueId()) if the server is on 1.7+, but will return prisonranksx fake uuid for 1.6- servers
-    UUID uuid = XUUID.getXUUID(playerName);
-    Bukkit.broadcastMessage(playerName + " prestige is: " + api.getPlayerPrestige(uuid));
   } 
 }
 ```
@@ -98,8 +94,8 @@ public void onPrestigeMax(AsyncPrestigeMaxEvent e) {}
 PRXAPI api = new PRXAPI();
 // to edit ranks/prestiges/rebirths in game
 api.getPrisonRanksXManager();
-// access rank data
-api.getRank(String rankName);
+// access prestige data
+api.getPrestige(String prestigeName);
 // how to use example:
 // get the data handler
 PrestigeDataHandler prestige = api.getPrestige("P1");
@@ -110,7 +106,7 @@ api.getPrestigeStorage().put("P1", prestige);
 // done
 // not necessary but if you want to see it on prestiges.yml
 // create an async task
-Bukkit.getScheduler().runTaskAsynchronously(yourPlugin, () -> {
+Bukkit.getScheduler().runTaskAsynchronously(mainClass, () -> {
   api.getPrestigeStorage().savePrestigesData();
   // only if you are not using mysql.
   api.getConfigManager().savePrestigesConfig();
