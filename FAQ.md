@@ -69,7 +69,7 @@ or
   forcesave: false <----- change to true
 ```
 However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
-And of course you have to do that in every server prisonranksx is installed on.  
+And of course you have to do that in every server PrisonRanksX is installed on.  
 #### Should I use infinite prestige or normal prestige?
 It depends on your needs. Normal prestige is good enough for non-op prison servers since most of the time they don't have much prestiges. On the other hand, infinite prestige is more than good for op prison servers. Just saying if you're familiar with the following: Normal prestige prestiges get cached and loaded on server start up which can negatively impact server start up speed if you have about 10k prestiges for example. In contrast, infinite prestige prestiges don't cached while still being as fast the normal system. How? This is because in infinite prestige you're forced to use a number system unlike the normal prestige in which you can name the prestige whatever you want. Also, you don't have to configure settings for each prestige. In other words, {Infinite Prestige -> One Prestige Handler -> All Prestiges} | {Normal Prestige -> One Prestige Handler, For Each Prestige} ==>> {Infinite Prestige -> Uses CPU more than RAM} | {Normal Prestige -> Uses RAM more than CPU}  
 #### What's the difference between ranks, prestiges, and rebirths?  
