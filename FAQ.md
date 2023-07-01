@@ -71,20 +71,40 @@ or
 However, save-on-leave is recommended to avoid high cpu usage when there are lots of players leveling up.  
 And of course you have to do that in every server PrisonRanksX is installed on.  
 #### Should I use infinite prestige or normal prestige?
-It depends on your needs. Normal prestige is good enough for non-op prison servers since most of the time they don't have much prestiges. On the other hand, infinite prestige is more than good for op prison servers. Just saying if you're familiar with the following: Normal prestige prestiges get cached and loaded on server start up which can negatively impact server start up speed if you have about 10k prestiges for example. In contrast, infinite prestige prestiges don't cached while still being as fast the normal system. How? This is because in infinite prestige you're forced to use a number system unlike the normal prestige in which you can name the prestige whatever you want. Also, you don't have to configure settings for each prestige. In other words, {Infinite Prestige -> One Prestige Handler -> All Prestiges} | {Normal Prestige -> One Prestige Handler, For Each Prestige} ==>> {Infinite Prestige -> Uses CPU more than RAM} | {Normal Prestige -> Uses RAM more than CPU}  
+The decision between infinite prestige and normal prestige depends on your specific needs and the type of server you are running. In general, normal prestige is sufficient for non-op prison servers that don't have a large number of prestiges. However, if you are running an op prison server, infinite prestige would be more suitable.  
+
+One important factor to consider is how the two systems handle prestiges. With normal prestige, the prestiges are cached and loaded on server startup. This can negatively impact the server's startup speed if you have a high number of prestiges, such as 10,000. On the other hand, infinite prestige does not require caching of prestiges and still maintains fast performance. This is because infinite prestige uses a number system to identify prestiges, rather than allowing custom names like normal prestige. Additionally, with infinite prestige, you don't need to configure settings for each individual prestige.
+
+In summary, the choice between infinite prestige and normal prestige can be simplified as follows:
+- Infinite prestige uses more CPU but less RAM.
+- Normal prestige uses more RAM but less CPU.
+
 #### What's the difference between ranks, prestiges, and rebirths?  
-There are some differences that you the operator decide in order for each stage to be unique.  
-But one of the differences between the ranks and prestiges is that you will always have a rank no matter what.  
-On the other hand, you will only get a prestige once you reach the latest rank.  
-And now to things that server owners are used to do to make prestiges differ from ranks:  
-* Reset Money - resetting player money when the player prestiges to make it more challenging to level up. Speaking of leveling up let's go to the next one  
-* Reset Rank - reset player rank after he prestiges. That way he will need more time to rankup to the next rank.  
-* Rankup Cost Increase Percentage - increase rankup prices after prestiging which makes it more difficult to rankup. 
-* Prestige Key - server owners might use a crate keys plugin to reward players after they prestige. Which encourages players to spend more time grinding on your server.  
-* Money Multiplier/Booster - sometimes we give the players a money multiplier to help them ascend to higher prestiges faster or maybe even ranking up faster if there is no rankup cost increase percentage for that prestige.  
-* Season End Rewards - nowadays there are a lot of servers with that seasonal thing. Which includes resetting all players data and then giving the players with the highest prestige a reward such as a paid rank for free or a crate with insane prizes for the next season.  
-* Prestige Mines - you can also add custom mines for players who reach a certain level of prestiges.  
-And now for the rebirths. Actually it all depends on you. However, the main concept of rebirths is to reset player rank and prestige in return of a big reward. It's like a personal season reset for single player. You can simply take some things from the prestige and rank differences section and put them for the rebirth. And you maybe you can enhance them too.  
+
+The operator has the flexibility to decide on the unique characteristics of each stage, but there are some inherent differences between ranks and prestiges.
+
+One key distinction is that every player will always have a rank, regardless of progression. However, prestiges are only attained once a player reaches the highest rank.
+
+Furthermore, server owners often implement additional features to differentiate prestiges from ranks. These customizations can include unique rewards, challenges, or permissions associated with each prestige level.
+
+Rebirths are another element that may exist in certain servers. Rebirths allow players to reset their progress and start anew, often with added benefits or challenges. The specifics of rebirths can vary from server to server, offering an additional layer of progression for players who seek it.
+
+Here are some ways to help you make your server more enjoyable for your players:  
+* **Money Reset**: When a player prestiges, their money is reset, adding a challenge to level up. This creates a more engaging progression system.
+
+* **Rank Reset**: Upon prestiging, a player's rank is reset, requiring them to spend more time ranking up to reach the next level. This adds a sense of achievement and long-term progression.
+
+* **Rankup Cost Increase Percentage**: After prestiging, the cost of ranking up is increased, making it more challenging for players to advance to higher ranks. This ensures a balanced and gradually increasing difficulty.
+
+* **Prestige Key**: Server owners can utilize a crate keys plugin to reward players after they prestige. This encourages players to invest more time into grinding on the server, enhancing their overall experience.
+
+* **Money Multiplier/Booster**: Occasionally, players are provided with a money multiplier or booster to facilitate faster progression through prestiges or rankups. This feature is especially beneficial if there is no rankup cost increase percentage implemented for a specific prestige level.
+
+* **Season End Rewards**: Many servers implement seasonal resets, where players' data is reset, and those with the highest prestige are rewarded with incentives such as free paid ranks or crates with valuable prizes for the upcoming season. This creates excitement and a competitive environment among players.
+
+* **Prestige Mines**: Custom mines can be added for players who achieve specific levels of prestiges. These unique mining areas provide additional rewards and exclusive resources, incentivizing players to reach higher prestige levels.
+
+* **Rebirths**: Rebirths allow players to reset their rank and prestige in exchange for substantial rewards. This concept is like a personal season reset for each player, offering them a fresh start with enhanced benefits. You can incorporate elements from the prestige and rank differences section while also adding new enhancements to make the rebirth experience even more rewarding.
 
 Link to PrisonRanksX: https://www.spigotmc.org/resources/prisonranksx-1-5-1-15.55899/
 
